@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos112.k73_ge_39", "Erdos112.k83_ge_47", "Erdos112.km64_ge_78", "Erdos112.km36_ge_71"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

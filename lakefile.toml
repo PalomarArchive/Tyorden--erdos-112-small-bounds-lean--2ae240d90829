@@ -1,0 +1,29 @@
+name = "erdos112"
+version = "0.1.0"
+defaultTargets = ["Erdos112", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+# The pair-by-pair search code of Lemma 8 (no imports). In this folder it is not run inside
+# a proof (no `native_decide`); it supplies the fixed pairs and the optional program `lemmab`.
+[[lean_lib]]
+name = "Erdos112Search"
+
+[[lean_lib]]
+name = "Erdos112"
+
+# The registry pair named in comparator.json: the statement alone, with `sorry`, and the
+# module that connects it to the proof.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+# Stand-alone native runner of the two searches of Lemma 8.
+[[lean_exe]]
+name = "lemmab"
+root = "LemmaBMain"

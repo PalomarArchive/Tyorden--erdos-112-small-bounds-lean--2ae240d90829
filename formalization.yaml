@@ -1,0 +1,229 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml)
+version: "v0.4"
+
+project:
+  name: "Lower bounds for four small Erdős-Rado numbers: k(7,3) ≥ 39, k(8,3) ≥ 47, k(6,4) ≥ 78, k(3,6) ≥ 71 (Erdős Problem #112)"
+  description: >-
+    Lean 4 proofs of four lower bounds for Erdős-Rado numbers: k(7,3) ≥ 39, k(8,3) ≥ 47,
+    k(6,4) ≥ 78 and k(3,6) ≥ 71. Here k(n,m) is the least k such that every oriented graph on
+    k vertices has n vertices with no arc between any two of them, or a transitive tournament
+    on m vertices (Erdős Problem #112). Each bound is one explicit oriented graph that avoids
+    both structures: bicirculants on 38 and 46 vertices for k(7,3) and k(8,3), and circulants
+    on 77 and 70 vertices for k(6,4) and k(3,6). Every property of each graph is checked by
+    computations inside Lean's kernel (decide +kernel), with no native_decide, and the proofs
+    use only the axioms propext, Quot.sound and Classical.choice. The previous best public
+    lower bounds were k(7,3) ≥ 37, k(8,3) ≥ 46, k(6,4) ≥ 65 and k(3,6) ≥ 68, from circulants
+    in an unrefereed, AI-generated GitHub repository (rsvaultpudgy-create/erdos-112-lower-bounds,
+    11 November 2026). The four new graphs were first made public in the author's Zenodo record
+    of 20 November 2026 (doi:10.5281/zenodo.24390891), which this project formalizes; to the
+    author's knowledge no other proof of these bounds exists, so these are the first Lean
+    proofs of them. Earlier computational work on the problem includes D. Kirtchakov's
+    certified value k(3,4) = 21 and bound k(6,3) ≥ 29 (Zenodo, August 2026). The known upper
+    bounds k(7,3) ≤ 45 and k(8,3) ≤ 59 (Ihringer, Rajendraprasad and Weinert, 2021) are not
+    improved. The results are lower bounds only: none of the four values is determined, and
+    Erdős Problem #112 remains open.
+  authors:
+    - "Tyler Satchel Orden"
+  responsible_maintainers:
+    - "Tyler Satchel Orden"
+  license: "MIT"
+  # Extra keys (allowed by the standard): identifiers for the author and the repository.
+  author_orcid: "https://orcid.org/0009-0004-9205-7422"
+  repository_url: "https://github.com/Tyorden/erdos-112-small-bounds-lean"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05C20"]
+
+sources:
+  - title: "New lower bounds for small Erdős-Rado numbers k(7,3), k(8,3), k(6,4) and k(3,6) (Erdős problem #112)"
+    authors:
+      - "Tyler Satchel Orden"
+    id: "https://doi.org/10.5281/zenodo.24390891"
+    type: "other"
+    location: "README, section \"The witnesses\"; files witness_k73_ge39_N38, witness_k83_ge47_N46, witness_k64_ge78_N77, witness_k36_ge71_N70"
+    relationship: "formalizes"
+    note: >-
+      Data record by the author of this formalization (Zenodo, 20 November 2026; not peer
+      reviewed). It gives the four graphs as connection sets and arc lists, with two
+      separately written checking programs. The graphs in the Lean files are the same graphs,
+      arc for arc. The record checks them by computer; this project proves the bounds in Lean.
+    author_endorsement: "participated"
+  - title: "erdos-112-lower-bounds"
+    authors:
+      - "rsvaultpudgy-create"
+    id: "https://github.com/rsvaultpudgy-create/erdos-112-lower-bounds"
+    type: "other"
+    relationship: "background"
+    note: >-
+      GitHub repository, single commit of 11 November 2026, described by its owner as
+      "AI-generated, unrefereed". Source of the previous best public lower bounds
+      k(7,3) ≥ 37, k(8,3) ≥ 46, k(6,4) ≥ 65 and k(3,6) ≥ 68 (circulants on 36, 45, 64 and 67
+      vertices). Not used by this proof.
+    author_endorsement: "not-contacted"
+  - title: "Certify v0.7.0: the oriented Ramsey number k(3,4) = r(I_3, L_4) = 21"
+    authors:
+      - "Daniel Kirtchakov"
+    id: "https://doi.org/10.5281/zenodo.21890619"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Zenodo record of 11 August 2026: k(3,4) = 21 by SAT certificates, and k(6,3) ≥ 29 by a
+      circulant on 28 vertices. Earlier computational work on Erdős Problem #112. Not used by
+      this proof.
+    author_endorsement: "not-contacted"
+  - title: "New bounds on the Ramsey number r(I_m, L_n)"
+    authors:
+      - "Ferdinand Ihringer"
+      - "Deepak Rajendraprasad"
+      - "Thilo Weinert"
+    id: "https://doi.org/10.1016/j.disc.2020.112268"
+    type: "paper"
+    location: "Discrete Mathematics 344(3) (2021) 112268"
+    relationship: "background"
+    note: >-
+      Gives k(n,3) ≤ n^2 - n + 3, hence k(7,3) ≤ 45 and k(8,3) ≤ 59, and the values
+      k(4,3) = 15 and k(5,3) = 23. Not used by the lower-bound proofs.
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #112"
+    id: "https://www.erdosproblems.com/112"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      The problem page. The problem asks for k(n,m) in general. This project gives lower
+      bounds for four values and does not solve the problem.
+
+related_formalizations:
+  - id: "https://github.com/Tyorden/erdos-112-lean"
+    relationship: "builds-on"
+    note: >-
+      The author's Lean proof of 30 ≤ k(6,3) ≤ 32, registered in Palomar as
+      PALOMAR-2026-11-15-000004. This project contains that development unchanged (same
+      definitions, module headers as in the registered commit) and adds the new files listed
+      under automation.notes. The lower bounds for k(7,3) and k(8,3) use its upper bound
+      k(6,3) ≤ 32 only to show that the set defining k3 is not empty.
+
+status:
+  scope: >-
+    Formalized and proved: the four lower bounds, each from an explicit graph whose
+    properties (orientation, no transitive tournament of the given size, no independent set
+    of the given size) are checked by the kernel. Also in the development: the definition
+    km n m of k(n,m) for every m, the proof that km n 3 = k3 n, and the explicit upper bound
+    km n m ≤ kmBound n m used to show the defining set is not empty. Not done: no value is
+    determined; the upper bounds are not improved; Erdős Problem #112 is not solved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Erdos112.k73_ge_39"
+      file: "Erdos112/X01K73b.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos112.k83_ge_47"
+      file: "Erdos112/X01K83.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos112.km64_ge_78"
+      file: "Erdos112/X03K64.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos112.km36_ge_71"
+      file: "Erdos112/X03Circ36N70.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (search, Lean files)", "Claude Fable 5.2 (search)", "Claude Opus 5.5 (module headers and registry files)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted, under the author's direction. Claude, a large language model made by
+        Anthropic, ran the computer searches that found the graphs and wrote the Lean files,
+        on a second machine, 16 to 19 November 2026; the Lean files of the graphs are written by
+        generator scripts, which are not trusted, because the kernel checks every property.
+        On the author's machine Claude rebuilt the proofs from source with Lean 4.35.0 and
+        Mathlib v4.35.0 and checked the output of #print axioms.
+      cost:
+        wall_time: "the Lean files were written 16 to 19 November 2026"
+        spend_usd: "subscription-based, not tracked"
+        hardware: "two laptops"
+      prompting_notes: >-
+        Prompt logs are not included. The task given to the models was to search for
+        oriented graphs above the public lower bounds and to prove each bound in Lean with the
+        definitions of the registered k(6,3) proof and no sorry or native_decide.
+  spend_usd: "subscription-based, not tracked"
+  notes: >-
+    The Lean code was written and checked by Claude (Anthropic) under the author's direction;
+    the author is responsible for the result. No AI system is an author. Files added to the
+    k(6,3) development: Erdos112/SmallLower.lean, SmallExact.lean, SmallK73.lean (Boolean
+    checks and their soundness lemmas; exact small values), X01Row8.lean, X01K73b.lean,
+    X01K83.lean (k(7,3) and k(8,3)), X03KNM.lean, X03KMRec.lean (k(n,m) for every m),
+    X03K64.lean, X03Circ36N70.lean (k(6,4) and k(3,6)). For this submission each added file
+    got the module-system header (module, public import, @[expose] public section) and
+    nothing else changed; Challenge.lean, Solution.lean, comparator.json, Axioms.lean and
+    this file were added.
+
+fidelity:
+  divergences: >-
+    The statements are the bounds of the Zenodo record with the standard definition of
+    k(n,m); vertices are Fin k. k(7,3) and k(8,3) are stated with k3 (transitive triangles),
+    k(6,4) and k(3,6) with km (transitive tournaments of any size); the development proves
+    km n 3 = k3 n. Both numbers are defined with sInf, which is 0 on the empty set; each
+    lower bound therefore also proves that the set is not empty. The graphs are given as
+    Boolean arc functions (a bit table for the two bicirculants, a difference set for the
+    two circulants) and are the record's graphs arc for arc. The record's C and Python
+    checkers are not part of the proof.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (Anthropic), statement audit in a session separate from the one that wrote the Lean code (21 November 2026)"
+  notes: >-
+    Not reviewed by a human other than the author. An AI audit compared the definitions and
+    the four theorems with the definition of k(n,m) and found them faithful (an earlier AI
+    triage of 19 November 2026 had checked the definition of km the same way); the graphs in
+    the Lean files were compared arc for arc with the arc lists of the Zenodo record. The
+    record is not peer reviewed.
+
+alignment:
+  namespace: "Erdos112"
+  statements:
+    - source: "k(7,3) ≥ 39 (witness_k73_ge39_N38)"
+      lean: "Erdos112.k73_ge_39"
+      module: "Erdos112.X01K73b"
+      status: "proved"
+      note: "Graph Erdos112.X01.G38 (bicirculant on Z_19 x {0,1})."
+    - source: "k(8,3) ≥ 47 (witness_k83_ge47_N46)"
+      lean: "Erdos112.k83_ge_47"
+      module: "Erdos112.X01K83"
+      status: "proved"
+      note: "Graph Erdos112.X01.G46 (bicirculant on Z_23 x {0,1})."
+    - source: "k(6,4) ≥ 78 (witness_k64_ge78_N77)"
+      lean: "Erdos112.km64_ge_78"
+      module: "Erdos112.X03K64"
+      status: "proved"
+      note: "Circulant on Z_77 with 16 connections."
+    - source: "k(3,6) ≥ 71 (witness_k36_ge71_N70)"
+      lean: "Erdos112.km36_ge_71"
+      module: "Erdos112.X03Circ36N70"
+      status: "proved"
+      note: "Circulant on Z_70 with 23 connections."
+    - source: "Definitions: oriented graph, independent set, transitive tournament, k(n,m)"
+      lean: "Erdos112.OGraph, Erdos112.OGraph.IsIndep, Erdos112.OGraph.HasTT, Erdos112.OGraph.Free, Erdos112.OGraph.HasTTm, Erdos112.OGraph.FreeM, Erdos112.k3, Erdos112.km"
+      module: "Erdos112.Defs, Erdos112.X03KNM"
+      status: "other"
+      note: "Definitions, repeated word for word in Challenge.lean."
+
+acknowledgements: >-
+  Lean 4 and Mathlib. The problem is recorded at erdosproblems.com and in the community
+  database teorth/erdosproblems.
